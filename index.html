@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#080b11">
+  <title>OCTAGON — Fight Night</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game" class="game">
+    <canvas id="arena" aria-label="MMA fight arena"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Octagon home"><span class="brand-mark">O</span><span>OCTAGON<span class="brand-light"> / FIGHT NIGHT</span></span></a>
+      <div class="live-pill"><i></i> LIVE EVENT <span>·</span> LAS VEGAS</div>
+      <button class="sound-btn" id="soundBtn" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+
+    <section class="hud" id="hud" hidden>
+      <div class="fighter-card player-card">
+        <div class="fighter-meta"><span class="corner blue">BLUE CORNER</span><strong>JAX “THE ANVIL” REED</strong></div>
+        <div class="meter-label"><span>HEALTH</span><b id="playerHealthText">100</b></div>
+        <div class="meter health"><i id="playerHealth"></i></div>
+        <div class="meter-label stamina-label"><span>STAMINA</span><b id="playerStaminaText">100</b></div>
+        <div class="meter stamina"><i id="playerStamina"></i></div>
+      </div>
+      <div class="round-box"><small>ROUND</small><strong id="roundNum">1</strong><div class="round-line"></div><time id="clock">3:00</time></div>
+      <div class="fighter-card cpu-card">
+        <div class="fighter-meta"><span class="corner red">RED CORNER</span><strong>MARCO “EL TORO” VEGA</strong></div>
+        <div class="meter-label"><span>HEALTH</span><b id="cpuHealthText">100</b></div>
+        <div class="meter health"><i id="cpuHealth"></i></div>
+        <div class="meter-label stamina-label"><span>STAMINA</span><b id="cpuStaminaText">100</b></div>
+        <div class="meter stamina"><i id="cpuStamina"></i></div>
+      </div>
+      <button class="pause-btn" id="pauseBtn" aria-label="Pause">Ⅱ</button>
+    </section>
+
+    <div class="fight-callout" id="callout" aria-live="polite"></div>
+
+    <section class="screen menu-screen" id="menuScreen">
+      <div class="menu-copy">
+        <div class="eyebrow"><span></span> THE FIGHT STARTS HERE</div>
+        <h1>STEP INTO<br><em>THE OCTAGON.</em></h1>
+        <p>Read your opponent. Manage your gas tank.<br>One clean shot can change everything.</p>
+        <button class="primary-btn" id="startBtn"><span>ENTER THE CAGE</span><b>↗</b></button>
+        <div class="quick-controls"><span>MOVE <kbd>A</kbd><kbd>D</kbd></span><span>BLOCK <kbd>SPACE</kbd></span><span>STRIKE <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>I</kbd></span></div>
+      </div>
+      <div class="event-info"><span>MAIN EVENT</span><strong>REED <b>VS</b> VEGA</strong><small>WELTERWEIGHT · 3 ROUNDS</small></div>
+      <div class="menu-foot"><span>01 / 01</span><span>SIMULATED FIGHT NIGHT</span><span>EST. 2024</span></div>
+    </section>
+
+    <section class="screen pause-screen" id="pauseScreen" hidden>
+      <div class="modal-card"><div class="eyebrow"><span></span> TAKE A BREATHER</div><h2>FIGHT<br><em>PAUSED.</em></h2><p>Catch your breath. The cage will be waiting.</p><button class="primary-btn" id="resumeBtn"><span>BACK TO THE FIGHT</span><b>↗</b></button><button class="text-btn" id="menuBtn">RETURN TO MAIN MENU</button></div>
+    </section>
+
+    <section class="screen result-screen" id="resultScreen" hidden>
+      <div class="modal-card"><div class="eyebrow" id="resultEyebrow"><span></span> OFFICIAL DECISION</div><h2 id="resultTitle">FIGHT<br><em>FINISHED.</em></h2><p id="resultText">A hard-fought battle inside the cage.</p><button class="primary-btn" id="rematchBtn"><span>RUN IT BACK</span><b>↗</b></button><button class="text-btn" id="resultMenuBtn">RETURN TO MAIN MENU</button></div>
+    </section>
+
+    <div class="mobile-controls" id="mobileControls" hidden>
+      <div class="move-cluster"><button data-action="left" aria-label="Move left">◀</button><button data-action="right" aria-label="Move right">▶</button><button data-action="block" class="block-control">GUARD</button></div>
+      <div class="strike-cluster">
+        <button data-action="jab" class="strike jab"><span>JAB</span><small>FAST</small></button>
+        <button data-action="leftHook" class="strike hook"><span>LEFT<br>HOOK</span><small>POWER</small></button>
+        <button data-action="uppercut" class="strike upper"><span>UPPER<br>CUT</span><small>HEAVY</small></button>
+        <button data-action="rightHook" class="strike hook"><span>RIGHT<br>HOOK</span><small>POWER</small></button>
+      </div>
+    </div>
+    <footer class="in-game-tip" id="gameTip" hidden><span class="tip-dot"></span> TIMING BEATS POWER <span class="tip-sep">/</span> WATCH YOUR STAMINA</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
